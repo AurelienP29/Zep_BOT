@@ -7,13 +7,14 @@ async function captureAlchemy() {
     const page = await browser.newPage();
 
     try {
-        await page.goto('https://www.gfviolet.com.br/db/', { waitUntil: 'networkidle2' });
+        await page.goto('https://www.gfviolet.com.br/db/', { waitUntil: 'networkidle2', timeout: 60000 });
+
+        await new Promise(resolve => setTimeout(resolve, 5000));
 
         const element = await page.$('.alchemy-container');
 
         if (element) {
             const imageBuffer = await element.screenshot();
-            await browser.close();
             return imageBuffer;
         }
 
