@@ -1,9 +1,29 @@
 const { Events } = require('discord.js');
+const cron = require('node-cron');
+const { AttachmentBuilder } = require('discord.js');
+const { captureAlchemy } = require('../utils/alchemyScraper');
 
 module.exports = {
     name: Events.ClientReady,
     once: true,
     execute(client) {
         console.log(`Prêt ! Connecté en tant que ${client.user.tag} 🤖`);
+
+        cron.schedule('0 8 * * *', async () => {
+            const channelId = '1480501734546735306';
+            const channel = client.channels.cache.get(channelId);
+            if (!channel) return;
+
+            try {
+                const imageBuffer = await captureAlchemy();
+                const attachment = new AttachmentBuilder(imageBuffer, { name: 'alchemy.png' });
+                await channel.send({ content: 'Alchimie du jour : ', files: [attachment] });
+            } catch (err) {
+                console.error("Erreur Cron Alchemy:", err);
+            }
+        });
     },
+
 };
+
+
