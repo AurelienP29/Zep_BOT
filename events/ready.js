@@ -9,7 +9,7 @@ module.exports = {
     execute(client) {
         console.log(`Prêt ! Connecté en tant que ${client.user.tag} 🤖`);
 
-        cron.schedule('0 8 * * *', async () => {
+        cron.schedule('0 9 * * *', async () => {
             const channelId = '1480501734546735306';
             const channel = client.channels.cache.get(channelId);
             if (!channel) return;
@@ -21,6 +21,9 @@ module.exports = {
             } catch (err) {
                 console.error("Erreur Cron Alchemy:", err);
             }
+        }, {
+            scheduled: true,
+            timezone: "Europe/Paris"
         });
     },
 
