@@ -15,6 +15,17 @@ module.exports = {
             if (!channel) return;
 
             try {
+                const messages = await channel.messages.fetch({limit: 50});
+
+                const oldMessage = messages.find(m =>
+                    m.author.id === client.user.id &&
+                    m.content.includes("Alchimie du jour : ")
+                );
+
+                if (oldMessage) {
+                    await oldMessage.delete();
+                }
+
                 const imageBuffer = await captureAlchemy();
                 const attachment = new AttachmentBuilder(imageBuffer, { name: 'alchemy.png' });
                 await channel.send({ content: 'Alchimie du jour : ', files: [attachment] });
