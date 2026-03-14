@@ -17,10 +17,12 @@ module.exports = {
             try {
                 const messages = await channel.messages.fetch({limit: 50});
 
-                const oldMessage = messages.find(m =>
-                    m.author.id === client.user.id &&
-                    m.content.includes("Alchimie du jour : ")
-                );
+                const oldMessage = messages.find(m => {
+                    if (m.author.id === client.user.id) {
+                        return m.content.includes("Alchimie du jour :");
+                    }
+                    return false;
+                });
 
                 if (oldMessage) {
                     await oldMessage.delete();
