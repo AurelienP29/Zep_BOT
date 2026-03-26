@@ -15,7 +15,8 @@ module.exports = {
             if (!channel) return;
 
             try {
-                const messages = await channel.messages.fetch({limit: 50});
+                // DELETE ONLY BOT MESSAGE
+                /*const messages = await channel.messages.fetch({limit: 50});
 
                 const oldMessage = messages.find(m => {
                     if (m.author.id === client.user.id) {
@@ -26,7 +27,10 @@ module.exports = {
 
                 if (oldMessage) {
                     await oldMessage.delete();
-                }
+                }*/
+
+                // MASS DELETE
+                await channel.bulkDelete(100, true);
 
                 const imageBuffer = await captureAlchemy();
                 const attachment = new AttachmentBuilder(imageBuffer, { name: 'alchemy.png' });
