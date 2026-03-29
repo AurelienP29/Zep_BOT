@@ -9,7 +9,7 @@ module.exports = {
     execute(client) {
         console.log(`Prêt ! Connecté en tant que ${client.user.tag} 🤖`);
 
-        cron.schedule('0 9 * * *', async () => {
+        cron.schedule('22 13 * * *', async () => {
             const channelId = '1480501734546735306';
             const channel = client.channels.cache.get(channelId);
             if (!channel) return;
