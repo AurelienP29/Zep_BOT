@@ -30,11 +30,11 @@ module.exports = {
                 }*/
 
                 // MASS DELETE
-                await channel.bulkDelete(100, true);
+                /*await channel.bulkDelete(100, true);*/
 
                 const imageBuffer = await captureAlchemy();
                 const attachment = new AttachmentBuilder(imageBuffer, { name: 'alchemy.png' });
-                await channel.send({ content: '@silent Alchimie du jour : ', files: [attachment] });
+                await channel.send({ content: 'Alchimie du jour : ', files: [attachment] });
             } catch (err) {
                 console.error("Erreur Cron Alchemy:", err);
             }
