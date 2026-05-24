@@ -11,7 +11,7 @@ module.exports = {
         try {
             const channel = interaction.channel;
 
-            const messages = await channel.messages.fetch({ limit: 100 });
+            /*const messages = await channel.messages.fetch({ limit: 100 });
 
             const oldMessage = messages.find(m => {
                 if (m.author.id === interaction.client.user.id) {
@@ -24,7 +24,7 @@ module.exports = {
             if (oldMessage) {
                 await oldMessage.delete();
                 console.log("Ancien message supprimé via la commande /alchemy");
-            }
+            }*/
 
 
             const imageBuffer = await captureAlchemy();
